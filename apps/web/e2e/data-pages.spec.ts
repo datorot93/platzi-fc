@@ -71,6 +71,12 @@ test.describe('partidos', () => {
     await expect(page.getByRole('table').getByRole('row')).toHaveCount(standings.rows.length + 1);
   });
 
+  test('Clasificación del menú lleva a la clasificación de la liga', async ({ page }) => {
+    await page.goto('/es/partidos/clasificacion');
+    await expect(page).toHaveURL(new RegExp(`/es/partidos/clasificacion/${standings.competition.slug}$`));
+    await expect(page.getByRole('table').getByRole('row')).toHaveCount(standings.rows.length + 1);
+  });
+
   test('la jornada y la forma salen en el idioma de la página', async ({ page }) => {
     await page.goto('/en/partidos/resultados');
     await expect(page.getByRole('article').first()).toContainText(`Matchday ${played.round}`);
