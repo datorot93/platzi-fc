@@ -1,4 +1,4 @@
-import { humanizeSlug, resolveRoute } from './routes';
+import { decodeSegments, humanizeSlug, resolveRoute } from './routes';
 
 describe('resolveRoute', () => {
   it('resolves a static path with breadcrumbs from home', () => {
@@ -37,6 +37,11 @@ describe('resolveRoute', () => {
     expect(resolveRoute([])).toBeNull();
   });
 
+  it('returns null for an unknown segment under partidos (season param only matches YYYY-YY)', () => {
+    expect(resolveRoute(['partidos', 'no-existe'])).toBeNull();
+    expect(resolveRoute(['partidos', 'xyz', 'abc', 'previa'])).toBeNull();
+  });
+
   it('returns null when segments go deeper than the tree', () => {
     expect(resolveRoute(['club', 'historia', 'extra'])).toBeNull();
   });
@@ -49,5 +54,15 @@ describe('humanizeSlug', () => {
 
   it('formats a season slug as YYYY/YY', () => {
     expect(humanizeSlug('2027-28')).toBe('2027/28');
+  });
+});
+
+describe('decodeSegments', () => {
+  it('decodes percent-encoded segments so labels show real characters', () => {
+    expect(decodeSegments(['pe%C3%B1as', 'and%C3%BA'])).toEqual(['peñas', 'andú']);
+  });
+
+  it('keeps a malformed segment as-is instead of throwing', () => {
+    expect(decodeSegments(['%E0%A4%A'])).toEqual(['%E0%A4%A']);
   });
 });

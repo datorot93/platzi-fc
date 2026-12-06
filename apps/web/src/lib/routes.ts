@@ -29,7 +29,7 @@ export function humanizeSlug(slug: string): string {
 
 /**
  * Resuelve los segmentos de URL contra el sitemap. En cada nivel gana el hijo
- * estático exacto y, si no hay, el primer hijo dinámico.
+ * estático exacto y, si no hay, el primer hijo dinámico cuyo pattern (si tiene) acepte el segmento.
  * Devuelve null si no hay coincidencia o si el nodo final es externo.
  */
 export function resolveRoute(segments: string[], tree: RouteNode[] = sitemap): ResolvedRoute | null {
@@ -42,7 +42,8 @@ export function resolveRoute(segments: string[], tree: RouteNode[] = sitemap): R
 
   for (const segment of segments) {
     node =
-      level?.find((n) => !n.dynamic && n.segment === segment) ?? level?.find((n) => n.dynamic);
+      level?.find((n) => !n.dynamic && n.segment === segment) ??
+      level?.find((n) => n.dynamic && (!n.pattern || n.pattern.test(segment)));
     if (!node) return null;
     path += `/${segment}`;
     crumbs.push(
@@ -68,4 +69,15 @@ export function allLabelKeys(nodes: RouteNode[] = sitemap): string[] {
   };
   walk(nodes);
   return [...keys];
+}
+
+/** Next entrega los params codificados ('pe%C3%B1a'); los decodifica sin romper con secuencias inválidas. */
+export function decodeSegments(segments: string[]): string[] {
+  return segments.map((s) => {
+    try {
+      return decodeURIComponent(s);
+    } catch {
+      return s;
+    }
+  });
 }

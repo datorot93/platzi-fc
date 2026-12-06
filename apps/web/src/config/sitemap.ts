@@ -8,8 +8,10 @@ export interface RouteNode {
   segment: string;
   /** Clave dentro del namespace 'nav' de los mensajes. */
   labelKey: string;
-  /** Coincide con cualquier segmento. */
+  /** Coincide con cualquier segmento (o solo con los que cumplan pattern). */
   dynamic?: boolean;
+  /** Restringe qué segmentos acepta un nodo dinámico. */
+  pattern?: RegExp;
   /** URL absoluta externa; no se resuelve como página. */
   external?: string;
   children?: RouteNode[];
@@ -18,10 +20,14 @@ export interface RouteNode {
 const page = (segment: string, labelKey: string, children?: RouteNode[]): RouteNode =>
   children ? { segment, labelKey, children } : { segment, labelKey };
 
-const param = (segment: string, labelKey: string, children?: RouteNode[]): RouteNode => ({
+const param = (segment: string, labelKey: string, children?: RouteNode[], pattern?: RegExp): RouteNode => ({
   ...page(segment, labelKey, children),
   dynamic: true,
+  ...(pattern ? { pattern } : {}),
 });
+
+/** Temporada en URL: '2027-28'. Evita que cualquier segmento bajo /partidos sea una página. */
+const SEASON_SLUG = /^\d{4}-\d{2}$/;
 
 /** Estructura compartida por primer equipo y femenino. */
 const teamChildren = (): RouteNode[] => [
@@ -50,17 +56,22 @@ export const sitemap: RouteNode[] = [
     page('calendario', 'calendario'),
     page('resultados', 'resultados'),
     page('clasificacion', 'clasificacion', [param('competicion', 'competicion')]),
-    param('temporada', 'temporada', [
-      param('slug-partido', 'partido', [
-        page('previa', 'previa'),
-        page('en-vivo', 'enVivo'),
-        page('cronica', 'cronica'),
-        page('estadisticas', 'estadisticas'),
-        page('alineaciones', 'alineaciones'),
-        page('galeria', 'galeria'),
-        page('video', 'video'),
-      ]),
-    ]),
+    param(
+      'temporada',
+      'temporada',
+      [
+        param('slug-partido', 'partido', [
+          page('previa', 'previa'),
+          page('en-vivo', 'enVivo'),
+          page('cronica', 'cronica'),
+          page('estadisticas', 'estadisticas'),
+          page('alineaciones', 'alineaciones'),
+          page('galeria', 'galeria'),
+          page('video', 'video'),
+        ]),
+      ],
+      SEASON_SLUG,
+    ),
   ]),
   page('noticias', 'noticias', [
     newsCategory('primer-equipo', 'primerEquipo'),

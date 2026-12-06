@@ -18,17 +18,17 @@ export interface TopBarProps {
 export function TopBar({ label, languageSwitcher, accountLink, shopLink, ticketsLink, linkComponent }: TopBarProps) {
   return (
     <div className="bg-ink text-white">
-      <Container className="flex items-center justify-between gap-4 py-1.5">
+      <Container className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-1.5">
         {languageSwitcher}
         <nav aria-label={label}>
-          <ul className="flex items-center gap-4 whitespace-nowrap text-sm">
-            <li>
+          <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm sm:gap-x-4">
+            <li className="whitespace-nowrap">
               <SmartLink link={accountLink} linkComponent={linkComponent} className="hover:underline" />
             </li>
-            <li>
+            <li className="whitespace-nowrap">
               <SmartLink link={shopLink} linkComponent={linkComponent} className="hover:underline" />
             </li>
-            <li>
+            <li className="whitespace-nowrap">
               <SmartLink link={ticketsLink} linkComponent={linkComponent} className={buttonClasses('primary', 'sm')} />
             </li>
           </ul>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useRef, useState, type ElementType, type KeyboardEvent } from 'react';
+import { useEffect, useId, useRef, useState, type ElementType, type FocusEvent, type KeyboardEvent } from 'react';
 import type { NavSection } from '@platzifc/types';
 import { SmartLink } from '../../lib/SmartLink';
 
@@ -17,7 +17,22 @@ export interface MobileNavProps {
 export function MobileNav({ sections, label, openLabel, closeLabel, linkComponent }: MobileNavProps) {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const panelId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const onMouseDown = (e: MouseEvent) => {
+      if (!navRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener('mousedown', onMouseDown);
+    return () => document.removeEventListener('mousedown', onMouseDown);
+  }, [open]);
+
+  // El panel tapa el contenido: si el foco sale del menú, se cierra para no ocultarlo (WCAG 2.4.11).
+  const onBlur = (e: FocusEvent) => {
+    if (!navRef.current?.contains(e.relatedTarget as Node | null)) setOpen(false);
+  };
 
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key === 'Escape' && open) {
@@ -28,7 +43,7 @@ export function MobileNav({ sections, label, openLabel, closeLabel, linkComponen
 
   return (
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- delegación de Escape/foco del patrón disclosure; los controles son los <button>
-    <nav aria-label={label} onKeyDown={onKeyDown}>
+    <nav ref={navRef} aria-label={label} onKeyDown={onKeyDown} onBlur={onBlur}>
       <button
         ref={buttonRef}
         type="button"

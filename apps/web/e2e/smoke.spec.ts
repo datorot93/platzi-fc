@@ -34,6 +34,16 @@ test.describe('routing e i18n', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   });
 
+  test('un segmento desconocido bajo /partidos da 404', async ({ page }) => {
+    const res = await page.goto('/es/partidos/no-existe');
+    expect(res?.status()).toBe(404);
+  });
+
+  test('un slug con tildes o ñ se muestra decodificado', async ({ page }) => {
+    await page.goto('/es/equipos/primer-equipo/plantilla/pe%C3%B1a-and%C3%BA');
+    await expect(page.getByRole('heading', { level: 1, name: 'Peña Andú' })).toBeVisible();
+  });
+
   test('una ruta dinámica del sitemap muestra la página vacía con migas de pan', async ({ page }) => {
     const res = await page.goto('/es/equipos/primer-equipo/plantilla/luka-perez');
     expect(res?.status()).toBe(200);
@@ -87,6 +97,14 @@ test.describe('navegación', () => {
 });
 
 test.describe('accesibilidad (axe, WCAG 2.2 AA)', () => {
+  test('sin scroll horizontal a 320 px (WCAG 1.4.10 Reflow)', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    for (const path of ['/es', '/en/partidos/calendario']) {
+      await page.goto(path);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    }
+  });
+
   for (const path of ['/es', '/en/partidos/calendario', '/es/club/historia']) {
     test(`sin violaciones en ${path}`, async ({ page }) => {
       await page.goto(path);

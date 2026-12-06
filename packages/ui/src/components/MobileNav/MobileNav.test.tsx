@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MobileNav } from './MobileNav';
 
@@ -24,5 +24,24 @@ describe('MobileNav', () => {
     const button = screen.getByRole('button', { name: 'Abrir menú' });
     expect(button).toHaveAttribute('aria-expanded', 'false');
     expect(button).toHaveFocus();
+  });
+
+  it('closes when focus leaves the navigation', async () => {
+    render(
+      <>
+        <MobileNav sections={sections} openLabel="Abrir menú" closeLabel="Cerrar menú" label="Menú" />
+        <button type="button">Fuera</button>
+      </>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Abrir menú' }));
+    act(() => screen.getByRole('button', { name: 'Fuera' }).focus());
+    expect(screen.getByRole('button', { name: 'Abrir menú' })).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('closes on mousedown outside the navigation', async () => {
+    render(<MobileNav sections={sections} openLabel="Abrir menú" closeLabel="Cerrar menú" label="Menú" />);
+    await userEvent.click(screen.getByRole('button', { name: 'Abrir menú' }));
+    fireEvent.mouseDown(document.body);
+    expect(screen.getByRole('button', { name: 'Abrir menú' })).toHaveAttribute('aria-expanded', 'false');
   });
 });
