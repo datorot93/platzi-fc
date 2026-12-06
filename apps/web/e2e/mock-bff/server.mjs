@@ -5,34 +5,16 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { resolveDataFile } from './resolve.mjs';
 
-const DATA = join(dirname(fileURLToPath(import.meta.url)), 'data');
 const PORT = Number(process.env.MOCK_BFF_PORT ?? 3200);
-
-/** Ruta de la API → fichero de datos. */
-export function fileFor(pathname, search) {
-  const p = decodeURIComponent(pathname);
-  if (p === '/v1/home/summary') return 'home.json';
-  if (p === '/v1/teams/own/squad') return 'squad.json';
-  if (p === '/v1/matches') return `matches-${new URLSearchParams(search).get('status')}.json`;
-  let m = /^\/v1\/players\/([^/]+)$/.exec(p);
-  if (m) return `player-${m[1]}.json`;
-  m = /^\/v1\/matches\/([^/]+)\/([^/]+)$/.exec(p);
-  if (m) return `match-${m[1]}-${m[2]}.json`;
-  m = /^\/v1\/competitions\/([^/]+)\/standings$/.exec(p);
-  if (m) return `standings-${m[1]}.json`;
-  return null;
-}
 
 createServer((req, res) => {
   const url = new URL(req.url ?? '/', 'http://localhost');
-  const file = fileFor(url.pathname, url.search);
-  const path = file && join(DATA, file);
+  const path = resolveDataFile(url.pathname, url.search);
   if (!path || !existsSync(path)) {
     res.writeHead(404, { 'content-type': 'application/json' }).end('{"statusCode":404}');
     return;
   }
   res.writeHead(200, { 'content-type': 'application/json' }).end(readFileSync(path));
-}).listen(PORT, () => console.log(`mock BFF en :${PORT}`));
+}).listen(PORT, '127.0.0.1', () => console.log(`mock BFF en :${PORT}`));
