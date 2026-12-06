@@ -13,6 +13,8 @@ import { loadDotEnv } from './env';
 
 loadDotEnv();
 const { values } = parseArgs({
+  // pnpm 12 reenvía el separador `--` tal cual: se descarta.
+  args: process.argv.slice(2).filter((a) => a !== '--'),
   options: { only: { type: 'string' }, version: { type: 'string', default: '1' }, 'drop-last-goal': { type: 'boolean', default: false } },
 });
 const bffUrl = process.env.BFF_URL ?? `http://localhost:${process.env.PORT ?? 4000}`;
