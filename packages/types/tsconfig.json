@@ -1,0 +1,4 @@
+{
+  "extends": "@platzifc/config/tsconfig/base.json",
+  "include": ["src"]
+}
