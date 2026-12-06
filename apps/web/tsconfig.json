@@ -1,0 +1,9 @@
+{
+  "extends": "@platzifc/config/tsconfig/nextjs.json",
+  "compilerOptions": {
+    "paths": { "@/*": ["./src/*"] },
+    "types": ["vitest/globals", "@testing-library/jest-dom"]
+  },
+  "include": ["next-env.d.ts", "src", "*.ts", "*.mjs", ".next/types/**/*.ts", "e2e"],
+  "exclude": ["node_modules"]
+}

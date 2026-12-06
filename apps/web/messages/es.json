@@ -1,0 +1,5 @@
+{
+  "meta": { "description": "Web oficial de Platzi FC: equipos, partidos, noticias, entradas y tienda." },
+  "home": { "title": "Platzi FC", "tagline": "Web oficial del club." },
+  "notFound": { "title": "Página no encontrada", "backHome": "Volver al inicio" }
+}

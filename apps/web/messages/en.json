@@ -1,0 +1,5 @@
+{
+  "meta": { "description": "Official Platzi FC website: teams, matches, news, tickets and shop." },
+  "home": { "title": "Platzi FC", "tagline": "Official club website." },
+  "notFound": { "title": "Page not found", "backHome": "Back to home" }
+}
