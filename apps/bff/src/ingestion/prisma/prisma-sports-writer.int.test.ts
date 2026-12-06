@@ -8,7 +8,7 @@ import { PrismaSportsWriter } from './prisma-sports-writer';
 
 /**
  * Integración contra la base real. Solo se ejecuta con DATABASE_URL y WEBHOOK_SECRET exportadas:
- *   set -a; . ./.env; set +a; pnpm exec vitest run src/ingestion/prisma
+ *   node --env-file=.env node_modules/vitest/vitest.mjs run src/ingestion/prisma
  */
 const noop: Revalidator = { revalidate: async () => undefined };
 

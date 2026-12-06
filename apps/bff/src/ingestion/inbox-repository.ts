@@ -9,8 +9,11 @@ export interface InboxRecord {
 /** Persistencia de ops.webhook_inbox. Único (source, external_id). */
 export interface InboxRepository {
   findOrCreate(source: 'sports', externalId: string, eventType: string, payload: unknown): Promise<InboxRecord>;
-  /** Marca el intento en curso; devuelve attempts ya incrementado. */
-  markProcessing(id: string): Promise<number>;
+  /**
+   * Reserva el evento para procesarlo, de forma atómica: solo si está `pending` o `failed` y le quedan intentos.
+   * Pasa a `processing` e incrementa attempts. Devuelve false si otra entrega lo tiene o ya terminó.
+   */
+  claim(id: string, maxAttempts: number): Promise<boolean>;
   markProcessed(id: string): Promise<void>;
   markFailed(id: string, error: string): Promise<void>;
 }

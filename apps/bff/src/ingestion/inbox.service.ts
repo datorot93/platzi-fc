@@ -25,7 +25,8 @@ export class InboxService {
     const record = await this.inbox.findOrCreate('sports', event.externalId, event.type, event.payload);
     if (record.status === 'processed') return 'skipped';
     if (record.attempts >= MAX_ATTEMPTS) return 'exhausted';
-    await this.inbox.markProcessing(record.id);
+    // Otra entrega concurrente lo está procesando (o acaba de terminar): no se aplica dos veces.
+    if (!(await this.inbox.claim(record.id, MAX_ATTEMPTS))) return 'skipped';
     try {
       await this.apply(toDomain(event));
       await this.inbox.markProcessed(record.id);

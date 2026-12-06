@@ -9,22 +9,29 @@ export class PrismaInboxRepository implements InboxRepository {
   constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
 
   async findOrCreate(source: 'sports', externalId: string, eventType: string, payload: unknown): Promise<InboxRecord> {
-    const r = await this.prisma.webhook_inbox.upsert({
-      where: { source_external_id: { source, external_id: externalId } },
-      create: { source, external_id: externalId, event_type: eventType, payload: payload as Prisma.InputJsonValue },
-      update: {},
-      select: { id: true, status: true, attempts: true },
-    });
-    return r;
+    const where = { source_external_id: { source, external_id: externalId } };
+    const select = { id: true, status: true, attempts: true } as const;
+    try {
+      return await this.prisma.webhook_inbox.upsert({
+        where,
+        create: { source, external_id: externalId, event_type: eventType, payload: payload as Prisma.InputJsonValue },
+        update: {},
+        select,
+      });
+    } catch (error) {
+      // Dos primeras entregas a la vez: la otra creó la fila entre la búsqueda y el insert (P2002).
+      if ((error as { code?: string }).code !== 'P2002') throw error;
+      return this.prisma.webhook_inbox.findUniqueOrThrow({ where, select });
+    }
   }
 
-  async markProcessing(id: string): Promise<number> {
-    const r = await this.prisma.webhook_inbox.update({
-      where: { id },
+  async claim(id: string, maxAttempts: number): Promise<boolean> {
+    // Un único UPDATE condicional: Postgres serializa las entregas concurrentes sobre la fila.
+    const { count } = await this.prisma.webhook_inbox.updateMany({
+      where: { id, status: { in: ['pending', 'failed'] }, attempts: { lt: maxAttempts } },
       data: { status: 'processing', attempts: { increment: 1 } },
-      select: { attempts: true },
     });
-    return r.attempts;
+    return count === 1;
   }
 
   async markProcessed(id: string): Promise<void> {

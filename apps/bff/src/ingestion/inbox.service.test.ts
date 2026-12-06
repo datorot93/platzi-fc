@@ -64,6 +64,15 @@ describe('InboxService', async () => {
     expect(inbox.get(squad.externalId)).toMatchObject({ status: 'processed', attempts: 2 });
   });
 
+  it('dos entregas simultáneas del mismo evento lo aplican una sola vez', async () => {
+    const writer = new InMemorySportsWriter();
+    const { service } = setup(writer);
+    await service.ingest(competition);
+    const results = await Promise.all([service.ingest(team), service.ingest(team)]);
+    expect(results.sort()).toEqual(['processed', 'skipped']);
+    expect(writer.writes).toBe(2);
+  });
+
   it('deja de intentarlo tras 5 fallos', async () => {
     let calls = 0;
     const failing = new InMemorySportsWriter();

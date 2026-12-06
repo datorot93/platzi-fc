@@ -21,11 +21,12 @@ export class InMemoryInboxRepository implements InboxRepository {
     return { id: record.id, status: record.status, attempts: record.attempts };
   }
 
-  async markProcessing(id: string): Promise<number> {
+  async claim(id: string, maxAttempts: number): Promise<boolean> {
     const r = this.byId.get(id)!;
+    if ((r.status !== 'pending' && r.status !== 'failed') || r.attempts >= maxAttempts) return false;
     r.status = 'processing';
     r.attempts += 1;
-    return r.attempts;
+    return true;
   }
 
   async markProcessed(id: string): Promise<void> {
