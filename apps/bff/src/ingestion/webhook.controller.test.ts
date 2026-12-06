@@ -1,4 +1,4 @@
-import { BadRequestException, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, ConflictException, UnauthorizedException } from '@nestjs/common';
 import { describe, expect, it } from 'vitest';
 import type { ProviderEvent } from '../sports-provider/sports-provider';
 import type { InboxService, IngestResult } from './inbox.service';
@@ -31,6 +31,12 @@ describe('WebhookController', () => {
     const req = request(event);
     await expect(ctrl.receive(req, sign(SECRET, req.rawBody))).resolves.toEqual({ result: 'processed' });
     expect(received[0]?.externalId).toBe(event.externalId);
+  });
+
+  it('responde 409 si otra entrega está procesando el evento, para que el emisor reintente', async () => {
+    const { ctrl } = controller('in_progress');
+    const req = request(event);
+    await expect(ctrl.receive(req, sign(SECRET, req.rawBody))).rejects.toBeInstanceOf(ConflictException);
   });
 
   it('rechaza un cuerpo sin externalId', async () => {

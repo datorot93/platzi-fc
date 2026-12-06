@@ -72,7 +72,8 @@ describe('InboxService', async () => {
     const { service } = setup(writer);
     await service.ingest(competition);
     const results = await Promise.all([service.ingest(team), service.ingest(team)]);
-    expect(results.sort()).toEqual(['processed', 'skipped']);
+    // La segunda no se da por buena: responde in_progress para que el emisor reintente.
+    expect(results.sort()).toEqual(['in_progress', 'processed']);
     expect(writer.writes).toBe(2);
   });
 
@@ -83,7 +84,9 @@ describe('InboxService', async () => {
     // Simula la caída: el evento queda reservado y nadie lo marca como procesado ni fallido.
     const record = await inbox.findOrCreate('sports', team.externalId);
     expect(await inbox.claim(record.id, 5)).toBe(true);
-    expect(await service.ingest(team)).toBe('skipped');
+    // El reintento del proveedor no recibe un éxito mientras el evento sigue reservado…
+    expect(await service.ingest(team)).toBe('in_progress');
+    // …y cuando la reserva caduca, el siguiente reintento lo procesa.
     vi.setSystemTime(Date.now() + PROCESSING_LEASE_MS + 1);
     expect(await service.ingest(team)).toBe('processed');
     expect(inbox.get(team.externalId)).toMatchObject({ status: 'processed', attempts: 2 });

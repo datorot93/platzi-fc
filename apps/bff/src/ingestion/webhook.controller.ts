@@ -1,4 +1,4 @@
-import { BadRequestException, Controller, Headers, HttpCode, Inject, Post, Req, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Controller, Headers, HttpCode, Inject, Post, Req, UnauthorizedException } from '@nestjs/common';
 import { ApiExcludeController } from '@nestjs/swagger';
 import { PROVIDER_EVENT_TYPES, type ProviderEvent } from '../sports-provider/sports-provider';
 import { InboxService, type IngestResult } from './inbox.service';
@@ -33,6 +33,10 @@ export class WebhookController {
   ): Promise<{ result: IngestResult }> {
     if (!req.rawBody || !verify(this.secret, req.rawBody, signature)) throw new UnauthorizedException('invalid signature');
     const event = parseEvent(req.body);
-    return { result: await this.inbox.ingest(event) };
+    const result = await this.inbox.ingest(event);
+    // 409: otra entrega lo está procesando. Un 2xx haría que el proveedor dejara de reintentar
+    // y el evento se quedaría sin aplicar si esa entrega se cayó.
+    if (result === 'in_progress') throw new ConflictException({ result });
+    return { result };
   }
 }

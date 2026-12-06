@@ -6,7 +6,7 @@ import { INBOX_REPOSITORY, type InboxRepository } from './inbox-repository';
 import { REVALIDATOR, tagsFor, type Revalidator } from './revalidation';
 import { SPORTS_WRITER, type SportsWriter } from './sports-writer';
 
-export type IngestResult = 'processed' | 'skipped' | 'failed' | 'exhausted';
+export type IngestResult = 'processed' | 'skipped' | 'in_progress' | 'failed' | 'exhausted';
 export const MAX_ATTEMPTS = 5;
 
 /**
@@ -25,8 +25,9 @@ export class InboxService {
     const record = await this.inbox.findOrCreate('sports', event.externalId, event.type, event.payload);
     if (record.status === 'processed') return 'skipped';
     if (record.attempts >= MAX_ATTEMPTS) return 'exhausted';
-    // Otra entrega concurrente lo está procesando (o acaba de terminar): no se aplica dos veces.
-    if (!(await this.inbox.claim(record.id, MAX_ATTEMPTS))) return 'skipped';
+    // Otra entrega lo tiene reservado (en curso, o abandonado y aún dentro de PROCESSING_LEASE_MS):
+    // no se aplica dos veces, pero tampoco se da por hecho; el emisor debe reintentar.
+    if (!(await this.inbox.claim(record.id, MAX_ATTEMPTS))) return 'in_progress';
     try {
       await this.apply(toDomain(event));
       await this.inbox.markProcessed(record.id);
