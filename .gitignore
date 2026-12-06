@@ -16,3 +16,6 @@ next-env.d.ts
 .playwright-mcp/
 # Generado por Next.js 16 en cada `next dev`
 apps/web/AGENTS.md
+
+# Cliente Prisma generado
+apps/bff/src/generated/
