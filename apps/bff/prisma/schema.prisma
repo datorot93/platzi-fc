@@ -1,10 +1,470 @@
 generator client {
-  provider     = "prisma-client"
-  output       = "../src/generated/prisma"
-  moduleFormat = "cjs"
+  provider        = "prisma-client"
+  output          = "../src/generated/prisma"
+  previewFeatures = ["partialIndexes"]
+  moduleFormat    = "cjs"
 }
 
 datasource db {
   provider = "postgresql"
-  schemas  = ["sports", "ops"]
+  schemas  = ["ops", "sports"]
+}
+
+model webhook_inbox {
+  id           String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  source       webhook_source
+  event_type   String
+  external_id  String
+  payload      Json
+  status       webhook_status @default(pending)
+  attempts     Int            @default(0)
+  error        String?
+  received_at  DateTime       @default(now()) @db.Timestamptz(6)
+  processed_at DateTime?      @db.Timestamptz(6)
+  created_at   DateTime       @default(now()) @db.Timestamptz(6)
+  updated_at   DateTime       @default(now()) @db.Timestamptz(6)
+
+  @@unique([source, external_id])
+  @@index([received_at])
+  @@index([status, received_at])
+  @@schema("ops")
+}
+
+model competitions {
+  id           String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  provider_id  String?          @unique
+  name         String
+  short_name   String?
+  type         competition_type
+  country_code String?          @db.Char(2)
+  logo_url     String?
+  created_at   DateTime         @default(now()) @db.Timestamptz(6)
+  updated_at   DateTime         @default(now()) @db.Timestamptz(6)
+  matches      matches[]
+  seasons      seasons?
+
+  @@schema("sports")
+}
+
+model injuries {
+  id                 String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  player_id          String    @db.Uuid
+  description        String
+  started_on         DateTime  @db.Date
+  expected_return_on DateTime? @db.Date
+  resolved_on        DateTime? @db.Date
+  created_at         DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at         DateTime  @default(now()) @db.Timestamptz(6)
+  provider_id        String?   @unique
+  players            players   @relation(fields: [player_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([player_id])
+  @@schema("sports")
+}
+
+model lineups {
+  match_id       String   @db.Uuid
+  player_id      String   @db.Uuid
+  team_id        String   @db.Uuid
+  is_starter     Boolean  @default(false)
+  position_label String?
+  shirt_number   Int?     @db.SmallInt
+  grid_position  String?
+  is_captain     Boolean  @default(false)
+  created_at     DateTime @default(now()) @db.Timestamptz(6)
+  updated_at     DateTime @default(now()) @db.Timestamptz(6)
+  matches        matches  @relation(fields: [match_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  players        players  @relation(fields: [player_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  teams          teams    @relation(fields: [team_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([match_id, player_id])
+  @@index([player_id])
+  @@index([team_id])
+  @@schema("sports")
+}
+
+model match_events {
+  id                String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  match_id          String           @db.Uuid
+  provider_event_id String?          @unique
+  period            Int?             @db.SmallInt
+  minute            Int              @db.SmallInt
+  extra_minute      Int?             @db.SmallInt
+  type              match_event_type
+  team_id           String?          @db.Uuid
+  player_id         String?          @db.Uuid
+  related_player_id String?          @db.Uuid
+  detail            Json?
+  created_at        DateTime         @default(now()) @db.Timestamptz(6)
+  updated_at        DateTime         @default(now()) @db.Timestamptz(6)
+  matches           matches          @relation(fields: [match_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  player            players?         @relation("match_events_player_idToplayers", fields: [player_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  related_player    players?         @relation("match_events_related_player_idToplayers", fields: [related_player_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  teams             teams?           @relation(fields: [team_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([match_id, minute])
+  @@index([player_id])
+  @@index([related_player_id])
+  @@index([team_id])
+  @@schema("sports")
+}
+
+model match_team_stats {
+  match_id        String   @db.Uuid
+  team_id         String   @db.Uuid
+  formation       String?
+  possession_pct  Decimal? @db.Decimal(5, 2)
+  shots           Int?     @db.SmallInt
+  shots_on_target Int?     @db.SmallInt
+  corners         Int?     @db.SmallInt
+  fouls           Int?     @db.SmallInt
+  offsides        Int?     @db.SmallInt
+  extra           Json?
+  created_at      DateTime @default(now()) @db.Timestamptz(6)
+  updated_at      DateTime @default(now()) @db.Timestamptz(6)
+  matches         matches  @relation(fields: [match_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  teams           teams    @relation(fields: [team_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([match_id, team_id])
+  @@index([team_id])
+  @@schema("sports")
+}
+
+model matches {
+  id                 String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  provider_id        String?              @unique
+  competition_id     String               @db.Uuid
+  season_id          String               @db.Uuid
+  round              String?
+  home_team_id       String               @db.Uuid
+  away_team_id       String               @db.Uuid
+  venue_id           String?              @db.Uuid
+  kickoff_at         DateTime             @db.Timestamptz(6)
+  status             match_status         @default(scheduled)
+  minute             Int?                 @db.SmallInt
+  home_score         Int?                 @db.SmallInt
+  away_score         Int?                 @db.SmallInt
+  home_penalties     Int?                 @db.SmallInt
+  away_penalties     Int?                 @db.SmallInt
+  attendance         Int?
+  referee            String?
+  sanity_preview_id  String?
+  sanity_report_id   String?
+  ticketing_event_id String?
+  tickets_on_sale_at DateTime?            @db.Timestamptz(6)
+  created_at         DateTime             @default(now()) @db.Timestamptz(6)
+  updated_at         DateTime             @default(now()) @db.Timestamptz(6)
+  lineups            lineups[]
+  match_events       match_events[]
+  match_team_stats   match_team_stats[]
+  away_team          teams                @relation("matches_away_team_idToteams", fields: [away_team_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  competitions       competitions         @relation(fields: [competition_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  home_team          teams                @relation("matches_home_team_idToteams", fields: [home_team_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  seasons            seasons              @relation(fields: [season_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  venues             venues?              @relation(fields: [venue_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  player_match_stats player_match_stats[]
+  shots              shots[]
+
+  @@index([away_team_id])
+  @@index([competition_id])
+  @@index([home_team_id])
+  @@index([kickoff_at])
+  @@index([season_id, status])
+  @@index([venue_id])
+  @@schema("sports")
+}
+
+model player_match_stats {
+  match_id          String   @db.Uuid
+  player_id         String   @db.Uuid
+  team_id           String   @db.Uuid
+  minutes_played    Int      @default(0) @db.SmallInt
+  goals             Int      @default(0) @db.SmallInt
+  assists           Int      @default(0) @db.SmallInt
+  shots             Int      @default(0) @db.SmallInt
+  passes            Int      @default(0) @db.SmallInt
+  pass_accuracy_pct Decimal? @db.Decimal(5, 2)
+  tackles           Int      @default(0) @db.SmallInt
+  rating            Decimal? @db.Decimal(4, 2)
+  xg                Decimal? @db.Decimal(5, 3)
+  extra             Json?
+  created_at        DateTime @default(now()) @db.Timestamptz(6)
+  updated_at        DateTime @default(now()) @db.Timestamptz(6)
+  matches           matches  @relation(fields: [match_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  players           players  @relation(fields: [player_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  teams             teams    @relation(fields: [team_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([match_id, player_id])
+  @@index([player_id])
+  @@index([team_id])
+  @@schema("sports")
+}
+
+model players {
+  id                 String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  provider_id        String?              @unique
+  slug               String               @unique
+  first_name         String
+  last_name          String
+  known_as           String?
+  birth_date         DateTime?            @db.Date
+  nationality_code   String?              @db.Char(2)
+  height_cm          Int?                 @db.SmallInt
+  weight_kg          Int?                 @db.SmallInt
+  preferred_foot     preferred_foot?
+  position           player_position?
+  photo_url          String?
+  sanity_id          String?
+  created_at         DateTime             @default(now()) @db.Timestamptz(6)
+  updated_at         DateTime             @default(now()) @db.Timestamptz(6)
+  injuries           injuries[]
+  lineups            lineups[]
+  events_as_player   match_events[]       @relation("match_events_player_idToplayers")
+  events_as_related  match_events[]       @relation("match_events_related_player_idToplayers")
+  player_match_stats player_match_stats[]
+  shots              shots[]
+  squad_memberships  squad_memberships[]
+
+  @@schema("sports")
+}
+
+model seasons {
+  id                String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  competition_id    String              @unique(map: "seasons_one_current", where: raw("is_current")) @db.Uuid
+  name              String
+  starts_on         DateTime            @db.Date
+  ends_on           DateTime            @db.Date
+  is_current        Boolean             @default(false)
+  created_at        DateTime            @default(now()) @db.Timestamptz(6)
+  updated_at        DateTime            @default(now()) @db.Timestamptz(6)
+  matches           matches[]
+  competitions      competitions        @relation(fields: [competition_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  squad_memberships squad_memberships[]
+  standings         standings[]
+
+  @@unique([competition_id, name])
+  @@schema("sports")
+}
+
+model shots {
+  id          String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  match_id    String       @db.Uuid
+  player_id   String       @db.Uuid
+  team_id     String       @db.Uuid
+  minute      Int          @db.SmallInt
+  x           Decimal      @db.Decimal(5, 2)
+  y           Decimal      @db.Decimal(5, 2)
+  xg          Decimal?     @db.Decimal(5, 3)
+  outcome     shot_outcome
+  body_part   String?
+  created_at  DateTime     @default(now()) @db.Timestamptz(6)
+  updated_at  DateTime     @default(now()) @db.Timestamptz(6)
+  provider_id String?      @unique
+  matches     matches      @relation(fields: [match_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  players     players      @relation(fields: [player_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  teams       teams        @relation(fields: [team_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([match_id])
+  @@index([player_id])
+  @@index([team_id])
+  @@schema("sports")
+}
+
+model squad_memberships {
+  id           String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  player_id    String            @db.Uuid
+  team_id      String            @db.Uuid
+  season_id    String            @db.Uuid
+  shirt_number Int?              @db.SmallInt
+  status       membership_status @default(active)
+  joined_on    DateTime?         @db.Date
+  left_on      DateTime?         @db.Date
+  created_at   DateTime          @default(now()) @db.Timestamptz(6)
+  updated_at   DateTime          @default(now()) @db.Timestamptz(6)
+  provider_id  String?           @unique
+  players      players           @relation(fields: [player_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  seasons      seasons           @relation(fields: [season_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  teams        teams             @relation(fields: [team_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([team_id, season_id, shirt_number], map: "squad_active_shirt", where: raw("(status = 'active'::sports.membership_status)"))
+  @@index([player_id])
+  @@index([season_id])
+  @@index([team_id])
+  @@schema("sports")
+}
+
+model staff {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  team_id     String    @db.Uuid
+  full_name   String
+  role        String
+  photo_url   String?
+  since       DateTime? @db.Date
+  created_at  DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at  DateTime  @default(now()) @db.Timestamptz(6)
+  provider_id String?   @unique
+  teams       teams     @relation(fields: [team_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([team_id])
+  @@schema("sports")
+}
+
+model standings {
+  season_id     String   @db.Uuid
+  group_name    String   @default("")
+  team_id       String   @db.Uuid
+  position      Int      @db.SmallInt
+  played        Int      @default(0) @db.SmallInt
+  won           Int      @default(0) @db.SmallInt
+  drawn         Int      @default(0) @db.SmallInt
+  lost          Int      @default(0) @db.SmallInt
+  goals_for     Int      @default(0) @db.SmallInt
+  goals_against Int      @default(0) @db.SmallInt
+  goal_diff     Int?     @default(dbgenerated("(goals_for - goals_against)")) @db.SmallInt
+  points        Int      @default(0) @db.SmallInt
+  form          String?
+  created_at    DateTime @default(now()) @db.Timestamptz(6)
+  updated_at    DateTime @default(now()) @db.Timestamptz(6)
+  seasons       seasons  @relation(fields: [season_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  teams         teams    @relation(fields: [team_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([season_id, group_name, team_id])
+  @@index([team_id])
+  @@schema("sports")
+}
+
+model teams {
+  id                 String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  provider_id        String?              @unique
+  name               String
+  short_name         String?
+  slug               String               @unique
+  crest_url          String?
+  is_own_club        Boolean              @default(false)
+  squad              squad_type?
+  created_at         DateTime             @default(now()) @db.Timestamptz(6)
+  updated_at         DateTime             @default(now()) @db.Timestamptz(6)
+  lineups            lineups[]
+  match_events       match_events[]
+  match_team_stats   match_team_stats[]
+  away_matches       matches[]            @relation("matches_away_team_idToteams")
+  home_matches       matches[]            @relation("matches_home_team_idToteams")
+  player_match_stats player_match_stats[]
+  shots              shots[]
+  squad_memberships  squad_memberships[]
+  staff              staff[]
+  standings          standings[]
+
+  @@schema("sports")
+}
+
+model venues {
+  id          String                    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  provider_id String?                   @unique
+  name        String
+  city        String?
+  capacity    Int?
+  location    Unsupported("geography")?
+  created_at  DateTime                  @default(now()) @db.Timestamptz(6)
+  updated_at  DateTime                  @default(now()) @db.Timestamptz(6)
+  matches     matches[]
+
+  @@schema("sports")
+}
+
+enum webhook_source {
+  sports
+  ticketing
+  shopify
+  mux
+  adyen
+  sanity
+
+  @@schema("ops")
+}
+
+enum webhook_status {
+  pending
+  processing
+  processed
+  failed
+
+  @@schema("ops")
+}
+
+enum competition_type {
+  league
+  cup
+  international
+  friendly
+
+  @@schema("sports")
+}
+
+enum match_event_type {
+  goal
+  own_goal
+  penalty_goal
+  penalty_missed
+  yellow_card
+  red_card
+  substitution
+  var
+
+  @@schema("sports")
+}
+
+enum match_status {
+  scheduled
+  live
+  half_time
+  finished
+  postponed
+  cancelled
+
+  @@schema("sports")
+}
+
+enum membership_status {
+  active
+  loaned_out
+  left
+
+  @@schema("sports")
+}
+
+enum player_position {
+  goalkeeper
+  defender
+  midfielder
+  forward
+
+  @@schema("sports")
+}
+
+enum preferred_foot {
+  left
+  right
+  both
+
+  @@schema("sports")
+}
+
+enum shot_outcome {
+  goal
+  saved
+  off_target
+  blocked
+  post
+
+  @@schema("sports")
+}
+
+enum squad_type {
+  first_team
+  women
+  b_team
+  academy
+
+  @@schema("sports")
 }
