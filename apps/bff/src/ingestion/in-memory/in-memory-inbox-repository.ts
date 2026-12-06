@@ -1,8 +1,9 @@
-import type { InboxRecord, InboxRepository } from '../inbox-repository';
+import { PROCESSING_LEASE_MS, type InboxRecord, type InboxRepository } from '../inbox-repository';
 
 interface StoredRecord extends InboxRecord {
   externalId: string;
   error: string | null;
+  updatedAt: number;
 }
 
 /** ops.webhook_inbox en memoria, para tests sin base de datos. */
@@ -14,7 +15,7 @@ export class InMemoryInboxRepository implements InboxRepository {
     const key = `${source}:${externalId}`;
     let record = this.byKey.get(key);
     if (!record) {
-      record = { id: String(this.byId.size + 1), externalId, status: 'pending', attempts: 0, error: null };
+      record = { id: String(this.byId.size + 1), externalId, status: 'pending', attempts: 0, error: null, updatedAt: Date.now() };
       this.byKey.set(key, record);
       this.byId.set(record.id, record);
     }
@@ -23,9 +24,11 @@ export class InMemoryInboxRepository implements InboxRepository {
 
   async claim(id: string, maxAttempts: number): Promise<boolean> {
     const r = this.byId.get(id)!;
-    if ((r.status !== 'pending' && r.status !== 'failed') || r.attempts >= maxAttempts) return false;
+    const abandoned = r.status === 'processing' && Date.now() - r.updatedAt > PROCESSING_LEASE_MS;
+    if ((r.status !== 'pending' && r.status !== 'failed' && !abandoned) || r.attempts >= maxAttempts) return false;
     r.status = 'processing';
     r.attempts += 1;
+    r.updatedAt = Date.now();
     return true;
   }
 
@@ -33,12 +36,14 @@ export class InMemoryInboxRepository implements InboxRepository {
     const r = this.byId.get(id)!;
     r.status = 'processed';
     r.error = null;
+    r.updatedAt = Date.now();
   }
 
   async markFailed(id: string, error: string): Promise<void> {
     const r = this.byId.get(id)!;
     r.status = 'failed';
     r.error = error;
+    r.updatedAt = Date.now();
   }
 
   /** Solo para tests. */

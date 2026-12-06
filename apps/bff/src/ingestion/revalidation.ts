@@ -8,7 +8,8 @@ export function tagsFor(type: ProviderEventType): string[] {
     case 'match.upserted':
       return ['matches', 'home'];
     case 'match.finished':
-      return ['matches', 'home', 'standings'];
+      // Los goles y tarjetas de la ficha de cada jugador salen de los eventos del partido.
+      return ['matches', 'home', 'standings', 'players'];
     case 'player.upserted':
     case 'squad.upserted':
     case 'staff.upserted':

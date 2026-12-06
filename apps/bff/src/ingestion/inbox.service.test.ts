@@ -1,10 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FixtureSportsProvider, SEASON_DUMP_PATH } from '../sports-provider/fixture-sports-provider';
 import type { ProviderEvent } from '../sports-provider/sports-provider';
 import type { SquadPayload } from '../sports-provider/sports-provider';
 import { InMemoryInboxRepository } from './in-memory/in-memory-inbox-repository';
 import { InMemorySportsWriter } from './in-memory/in-memory-sports-writer';
 import { InboxService } from './inbox.service';
+import { PROCESSING_LEASE_MS } from './inbox-repository';
 import { tagsFor, type Revalidator } from './revalidation';
 import type { SportsWriter } from './sports-writer';
 
@@ -26,6 +27,8 @@ function setup(writer: SportsWriter = new InMemorySportsWriter()) {
   const revalidator = new SpyRevalidator();
   return { inbox, revalidator, writer, service: new InboxService(inbox, writer, revalidator) };
 }
+
+afterEach(() => vi.useRealTimers());
 
 describe('InboxService', async () => {
   const events = await allEvents();
@@ -71,6 +74,19 @@ describe('InboxService', async () => {
     const results = await Promise.all([service.ingest(team), service.ingest(team)]);
     expect(results.sort()).toEqual(['processed', 'skipped']);
     expect(writer.writes).toBe(2);
+  });
+
+  it('recupera un evento que quedó en processing porque el proceso se cayó', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    const { service, inbox } = setup();
+    await service.ingest(competition);
+    // Simula la caída: el evento queda reservado y nadie lo marca como procesado ni fallido.
+    const record = await inbox.findOrCreate('sports', team.externalId);
+    expect(await inbox.claim(record.id, 5)).toBe(true);
+    expect(await service.ingest(team)).toBe('skipped');
+    vi.setSystemTime(Date.now() + PROCESSING_LEASE_MS + 1);
+    expect(await service.ingest(team)).toBe('processed');
+    expect(inbox.get(team.externalId)).toMatchObject({ status: 'processed', attempts: 2 });
   });
 
   it('deja de intentarlo tras 5 fallos', async () => {
