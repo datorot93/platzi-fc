@@ -13,3 +13,6 @@ next-env.d.ts
 .DS_Store
 .claude/settings.local.json
 .superpowers/
+.playwright-mcp/
+# Generado por Next.js 16 en cada `next dev`
+apps/web/AGENTS.md

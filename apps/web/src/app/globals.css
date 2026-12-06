@@ -1,0 +1,7 @@
+@import 'tailwindcss';
+@import '@platzifc/ui/theme.css';
+@source '../../../../packages/ui/src';
+
+body {
+  @apply bg-surface font-sans text-ink antialiased;
+}
