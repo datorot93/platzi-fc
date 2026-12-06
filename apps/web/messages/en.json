@@ -89,5 +89,15 @@
   },
   "breadcrumbs": {
     "label": "Breadcrumb"
+  },
+  "chrome": {
+    "skipLink": "Skip to content",
+    "quickLinks": "Quick links",
+    "mainNav": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "social": "Social media",
+    "copyright": "© {year} Platzi FC. All rights reserved."
   }
 }

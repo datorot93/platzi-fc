@@ -89,5 +89,15 @@
   },
   "breadcrumbs": {
     "label": "Migas de pan"
+  },
+  "chrome": {
+    "skipLink": "Saltar al contenido",
+    "quickLinks": "Accesos rápidos",
+    "mainNav": "Navegación principal",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "language": "Idioma",
+    "social": "Redes sociales",
+    "copyright": "© {year} Platzi FC. Todos los derechos reservados."
   }
 }
