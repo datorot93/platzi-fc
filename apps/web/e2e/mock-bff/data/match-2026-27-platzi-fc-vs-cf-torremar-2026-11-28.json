@@ -1,0 +1,600 @@
+{
+  "seasonSlug": "2026-27",
+  "slug": "platzi-fc-vs-cf-torremar-2026-11-28",
+  "competition": {
+    "slug": "liga",
+    "name": "Liga Nacional"
+  },
+  "round": "13",
+  "kickoffAt": "2026-11-28T15:00:00.000Z",
+  "status": "finished",
+  "home": {
+    "slug": "platzi-fc",
+    "name": "Platzi FC",
+    "shortName": "PFC",
+    "crestUrl": "/crests/platzi-fc.svg",
+    "isOwnClub": true
+  },
+  "away": {
+    "slug": "cf-torremar",
+    "name": "CF Torremar",
+    "shortName": "CFT",
+    "crestUrl": "/crests/cf-torremar.svg",
+    "isOwnClub": false
+  },
+  "homeScore": 2,
+  "awayScore": 0,
+  "venueName": "Estadio Platzi",
+  "referee": "Marta Llorente Vidal",
+  "attendance": 41377,
+  "events": [
+    {
+      "minute": 15,
+      "extraMinute": null,
+      "type": "goal",
+      "side": "home",
+      "player": {
+        "slug": "alvaro-quintero",
+        "name": "Álvaro Quintero"
+      },
+      "relatedPlayer": null
+    },
+    {
+      "minute": 44,
+      "extraMinute": null,
+      "type": "goal",
+      "side": "home",
+      "player": {
+        "slug": "diego-brandt",
+        "name": "Diego Brandt"
+      },
+      "relatedPlayer": null
+    },
+    {
+      "minute": 53,
+      "extraMinute": null,
+      "type": "substitution",
+      "side": "away",
+      "player": {
+        "slug": "fabian-lindqvist",
+        "name": "Fabián Lindqvist"
+      },
+      "relatedPlayer": {
+        "slug": "dani-medina",
+        "name": "Dani Medina"
+      }
+    },
+    {
+      "minute": 56,
+      "extraMinute": null,
+      "type": "substitution",
+      "side": "home",
+      "player": {
+        "slug": "jorge-quintero",
+        "name": "Jorge Quintero"
+      },
+      "relatedPlayer": {
+        "slug": "julian-ferreira",
+        "name": "Julián Ferreira"
+      }
+    },
+    {
+      "minute": 62,
+      "extraMinute": null,
+      "type": "substitution",
+      "side": "away",
+      "player": {
+        "slug": "eduardo-cordero",
+        "name": "Eduardo Cordero"
+      },
+      "relatedPlayer": {
+        "slug": "fabian-lindqvist",
+        "name": "Fabián Lindqvist"
+      }
+    },
+    {
+      "minute": 66,
+      "extraMinute": null,
+      "type": "substitution",
+      "side": "home",
+      "player": {
+        "slug": "rodrigo-medina",
+        "name": "Rodrigo Medina"
+      },
+      "relatedPlayer": {
+        "slug": "julian-tanaka",
+        "name": "Julián Tanaka"
+      }
+    },
+    {
+      "minute": 68,
+      "extraMinute": null,
+      "type": "yellow_card",
+      "side": "home",
+      "player": {
+        "slug": "jorge-quintero",
+        "name": "Jorge Quintero"
+      },
+      "relatedPlayer": null
+    },
+    {
+      "minute": 79,
+      "extraMinute": null,
+      "type": "yellow_card",
+      "side": "away",
+      "player": {
+        "slug": "enzo-toledo",
+        "name": "Enzo Toledo"
+      },
+      "relatedPlayer": null
+    },
+    {
+      "minute": 85,
+      "extraMinute": null,
+      "type": "substitution",
+      "side": "away",
+      "player": {
+        "slug": "matias-galindo",
+        "name": "Matías Galindo"
+      },
+      "relatedPlayer": {
+        "slug": "enzo-toledo",
+        "name": "Enzo Toledo"
+      }
+    },
+    {
+      "minute": 85,
+      "extraMinute": null,
+      "type": "substitution",
+      "side": "away",
+      "player": {
+        "slug": "joel-calvo",
+        "name": "Joel Calvo"
+      },
+      "relatedPlayer": {
+        "slug": "iker-quintero",
+        "name": "Iker Quintero"
+      }
+    },
+    {
+      "minute": 85,
+      "extraMinute": null,
+      "type": "substitution",
+      "side": "away",
+      "player": {
+        "slug": "oscar-galindo",
+        "name": "Óscar Galindo"
+      },
+      "relatedPlayer": {
+        "slug": "joel-calvo",
+        "name": "Joel Calvo"
+      }
+    }
+  ],
+  "lineups": {
+    "home": [
+      {
+        "player": {
+          "slug": "simon-lozano",
+          "name": "Simón Lozano"
+        },
+        "shirtNumber": 25,
+        "positionLabel": "GK",
+        "isStarter": true,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "victor-brandt",
+          "name": "Víctor Brandt"
+        },
+        "shirtNumber": 21,
+        "positionLabel": "DF",
+        "isStarter": true,
+        "isCaptain": true
+      },
+      {
+        "player": {
+          "slug": "enzo-ferreira",
+          "name": "Enzo Ferreira"
+        },
+        "shirtNumber": 7,
+        "positionLabel": "DF",
+        "isStarter": true,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "adrian-santana",
+          "name": "Adrián Santana"
+        },
+        "shirtNumber": 31,
+        "positionLabel": "DF",
+        "isStarter": true,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "alvaro-quintero",
+          "name": "Álvaro Quintero"
+        },
+        "shirtNumber": 11,
+        "positionLabel": "DF",
+        "isStarter": true,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "diego-brandt",
+          "name": "Diego Brandt"
+        },
+        "shirtNumber": 4,
+        "positionLabel": "MF",
+        "isStarter": true,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "julian-ferreira",
+          "name": "Julián Ferreira"
+        },
+        "shirtNumber": 27,
+        "positionLabel": "MF",
+        "isStarter": true,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "ivan-olmedo",
+          "name": "Iván Olmedo"
+        },
+        "shirtNumber": 6,
+        "positionLabel": "MF",
+        "isStarter": true,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "rafael-salvador",
+          "name": "Rafael Salvador"
+        },
+        "shirtNumber": 29,
+        "positionLabel": "FW",
+        "isStarter": true,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "unai-toledo",
+          "name": "Unai Toledo"
+        },
+        "shirtNumber": 20,
+        "positionLabel": "FW",
+        "isStarter": true,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "julian-tanaka",
+          "name": "Julián Tanaka"
+        },
+        "shirtNumber": 24,
+        "positionLabel": "FW",
+        "isStarter": true,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "pablo-kowalski",
+          "name": "Pablo Kowalski"
+        },
+        "shirtNumber": 1,
+        "positionLabel": "GK",
+        "isStarter": false,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "jorge-brandt",
+          "name": "Jorge Brandt"
+        },
+        "shirtNumber": 3,
+        "positionLabel": "DF",
+        "isStarter": false,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "mateo-barrios",
+          "name": "Mateo Barrios"
+        },
+        "shirtNumber": 5,
+        "positionLabel": "MF",
+        "isStarter": false,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "jorge-quintero",
+          "name": "Jorge Quintero"
+        },
+        "shirtNumber": 10,
+        "positionLabel": "FW",
+        "isStarter": false,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "rodrigo-medina",
+          "name": "Rodrigo Medina"
+        },
+        "shirtNumber": 14,
+        "positionLabel": "MF",
+        "isStarter": false,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "iker-castano",
+          "name": "Iker Castaño"
+        },
+        "shirtNumber": 15,
+        "positionLabel": "DF",
+        "isStarter": false,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "yeray-lindqvist",
+          "name": "Yeray Lindqvist"
+        },
+        "shirtNumber": 16,
+        "positionLabel": "MF",
+        "isStarter": false,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "jorge-toledo",
+          "name": "Jorge Toledo"
+        },
+        "shirtNumber": 32,
+        "positionLabel": "MF",
+        "isStarter": false,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "bruno-cano",
+          "name": "Bruno Cano"
+        },
+        "shirtNumber": 35,
+        "positionLabel": "FW",
+        "isStarter": false,
+        "isCaptain": false
+      }
+    ],
+    "away": [
+      {
+        "player": {
+          "slug": "eduardo-garrido",
+          "name": "Eduardo Garrido"
+        },
+        "shirtNumber": 13,
+        "positionLabel": "GK",
+        "isStarter": true,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "enzo-toledo",
+          "name": "Enzo Toledo"
+        },
+        "shirtNumber": 11,
+        "positionLabel": "DF",
+        "isStarter": true,
+        "isCaptain": true
+      },
+      {
+        "player": {
+          "slug": "felipe-collado",
+          "name": "Felipe Collado"
+        },
+        "shirtNumber": 26,
+        "positionLabel": "DF",
+        "isStarter": true,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "iker-toledo",
+          "name": "Iker Toledo"
+        },
+        "shirtNumber": 22,
+        "positionLabel": "DF",
+        "isStarter": true,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "iker-quintero",
+          "name": "Iker Quintero"
+        },
+        "shirtNumber": 28,
+        "positionLabel": "DF",
+        "isStarter": true,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "julian-escudero",
+          "name": "Julián Escudero"
+        },
+        "shirtNumber": 17,
+        "positionLabel": "MF",
+        "isStarter": true,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "alvaro-mora-2",
+          "name": "Álvaro Mora"
+        },
+        "shirtNumber": 23,
+        "positionLabel": "MF",
+        "isStarter": true,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "dani-medina",
+          "name": "Dani Medina"
+        },
+        "shirtNumber": 2,
+        "positionLabel": "MF",
+        "isStarter": true,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "tomas-olmedo",
+          "name": "Tomás Olmedo"
+        },
+        "shirtNumber": 10,
+        "positionLabel": "FW",
+        "isStarter": true,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "julian-marin",
+          "name": "Julián Marín"
+        },
+        "shirtNumber": 6,
+        "positionLabel": "FW",
+        "isStarter": true,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "noah-tanaka",
+          "name": "Noah Tanaka"
+        },
+        "shirtNumber": 19,
+        "positionLabel": "FW",
+        "isStarter": true,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "samuel-ferrer-2",
+          "name": "Samuel Ferrer"
+        },
+        "shirtNumber": 1,
+        "positionLabel": "GK",
+        "isStarter": false,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "matias-galindo",
+          "name": "Matías Galindo"
+        },
+        "shirtNumber": 3,
+        "positionLabel": "DF",
+        "isStarter": false,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "ivan-galindo",
+          "name": "Iván Galindo"
+        },
+        "shirtNumber": 4,
+        "positionLabel": "MF",
+        "isStarter": false,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "oscar-galindo",
+          "name": "Óscar Galindo"
+        },
+        "shirtNumber": 8,
+        "positionLabel": "FW",
+        "isStarter": false,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "fabian-lindqvist",
+          "name": "Fabián Lindqvist"
+        },
+        "shirtNumber": 9,
+        "positionLabel": "FW",
+        "isStarter": false,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "joel-calvo",
+          "name": "Joel Calvo"
+        },
+        "shirtNumber": 14,
+        "positionLabel": "DF",
+        "isStarter": false,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "enzo-luque",
+          "name": "Enzo Luque"
+        },
+        "shirtNumber": 20,
+        "positionLabel": "FW",
+        "isStarter": false,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "eduardo-cordero",
+          "name": "Eduardo Cordero"
+        },
+        "shirtNumber": 24,
+        "positionLabel": "MF",
+        "isStarter": false,
+        "isCaptain": false
+      },
+      {
+        "player": {
+          "slug": "pablo-brandt",
+          "name": "Pablo Brandt"
+        },
+        "shirtNumber": 29,
+        "positionLabel": "MF",
+        "isStarter": false,
+        "isCaptain": false
+      }
+    ]
+  },
+  "stats": {
+    "home": {
+      "formation": "4-3-3",
+      "possessionPct": 59,
+      "shots": 16,
+      "shotsOnTarget": 8,
+      "corners": 8,
+      "fouls": 13,
+      "offsides": 1
+    },
+    "away": {
+      "formation": "4-3-3",
+      "possessionPct": 41,
+      "shots": 9,
+      "shotsOnTarget": 1,
+      "corners": 7,
+      "fouls": 6,
+      "offsides": 2
+    }
+  }
+}

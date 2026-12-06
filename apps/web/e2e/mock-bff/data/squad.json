@@ -1,0 +1,240 @@
+{
+  "team": {
+    "slug": "platzi-fc",
+    "name": "Platzi FC",
+    "shortName": "PFC",
+    "crestUrl": "/crests/platzi-fc.svg",
+    "isOwnClub": true
+  },
+  "seasonSlug": "2026-27",
+  "players": [
+    {
+      "slug": "pablo-kowalski",
+      "name": "Pablo Kowalski",
+      "shirtNumber": 1,
+      "position": "goalkeeper",
+      "nationalityCode": "FR",
+      "photoUrl": null
+    },
+    {
+      "slug": "ivan-cordero",
+      "name": "Iván Cordero",
+      "shirtNumber": 13,
+      "position": "goalkeeper",
+      "nationalityCode": "CO",
+      "photoUrl": null
+    },
+    {
+      "slug": "simon-lozano",
+      "name": "Simón Lozano",
+      "shirtNumber": 25,
+      "position": "goalkeeper",
+      "nationalityCode": "ES",
+      "photoUrl": null
+    },
+    {
+      "slug": "jorge-brandt",
+      "name": "Jorge Brandt",
+      "shirtNumber": 3,
+      "position": "defender",
+      "nationalityCode": "MX",
+      "photoUrl": null
+    },
+    {
+      "slug": "enzo-ferreira",
+      "name": "Enzo Ferreira",
+      "shirtNumber": 7,
+      "position": "defender",
+      "nationalityCode": "ES",
+      "photoUrl": null
+    },
+    {
+      "slug": "alvaro-quintero",
+      "name": "Álvaro Quintero",
+      "shirtNumber": 11,
+      "position": "defender",
+      "nationalityCode": "PT",
+      "photoUrl": null
+    },
+    {
+      "slug": "javier-calvo",
+      "name": "Javier Calvo",
+      "shirtNumber": 12,
+      "position": "defender",
+      "nationalityCode": "ES",
+      "photoUrl": null
+    },
+    {
+      "slug": "iker-castano",
+      "name": "Iker Castaño",
+      "shirtNumber": 15,
+      "position": "defender",
+      "nationalityCode": "NG",
+      "photoUrl": null
+    },
+    {
+      "slug": "victor-brandt",
+      "name": "Víctor Brandt",
+      "shirtNumber": 21,
+      "position": "defender",
+      "nationalityCode": "HR",
+      "photoUrl": null
+    },
+    {
+      "slug": "adrian-santana",
+      "name": "Adrián Santana",
+      "shirtNumber": 31,
+      "position": "defender",
+      "nationalityCode": "CO",
+      "photoUrl": null
+    },
+    {
+      "slug": "julian-salvador",
+      "name": "Julián Salvador",
+      "shirtNumber": 33,
+      "position": "defender",
+      "nationalityCode": "MX",
+      "photoUrl": null
+    },
+    {
+      "slug": "diego-brandt",
+      "name": "Diego Brandt",
+      "shirtNumber": 4,
+      "position": "midfielder",
+      "nationalityCode": "NG",
+      "photoUrl": null
+    },
+    {
+      "slug": "mateo-barrios",
+      "name": "Mateo Barrios",
+      "shirtNumber": 5,
+      "position": "midfielder",
+      "nationalityCode": "FR",
+      "photoUrl": null
+    },
+    {
+      "slug": "ivan-olmedo",
+      "name": "Iván Olmedo",
+      "shirtNumber": 6,
+      "position": "midfielder",
+      "nationalityCode": "MX",
+      "photoUrl": null
+    },
+    {
+      "slug": "rodrigo-medina",
+      "name": "Rodrigo Medina",
+      "shirtNumber": 14,
+      "position": "midfielder",
+      "nationalityCode": "JP",
+      "photoUrl": null
+    },
+    {
+      "slug": "yeray-lindqvist",
+      "name": "Yeray Lindqvist",
+      "shirtNumber": 16,
+      "position": "midfielder",
+      "nationalityCode": "BR",
+      "photoUrl": null
+    },
+    {
+      "slug": "victor-rojas",
+      "name": "Víctor Rojas",
+      "shirtNumber": 18,
+      "position": "midfielder",
+      "nationalityCode": "NG",
+      "photoUrl": null
+    },
+    {
+      "slug": "julian-ferreira",
+      "name": "Julián Ferreira",
+      "shirtNumber": 27,
+      "position": "midfielder",
+      "nationalityCode": "DE",
+      "photoUrl": null
+    },
+    {
+      "slug": "jorge-toledo",
+      "name": "Jorge Toledo",
+      "shirtNumber": 32,
+      "position": "midfielder",
+      "nationalityCode": "ES",
+      "photoUrl": null
+    },
+    {
+      "slug": "eduardo-pena",
+      "name": "Eduardo Peña",
+      "shirtNumber": 9,
+      "position": "forward",
+      "nationalityCode": "PT",
+      "photoUrl": null
+    },
+    {
+      "slug": "jorge-quintero",
+      "name": "Jorge Quintero",
+      "shirtNumber": 10,
+      "position": "forward",
+      "nationalityCode": "HR",
+      "photoUrl": null
+    },
+    {
+      "slug": "unai-toledo",
+      "name": "Unai Toledo",
+      "shirtNumber": 20,
+      "position": "forward",
+      "nationalityCode": "ES",
+      "photoUrl": null
+    },
+    {
+      "slug": "julian-tanaka",
+      "name": "Julián Tanaka",
+      "shirtNumber": 24,
+      "position": "forward",
+      "nationalityCode": "ES",
+      "photoUrl": null
+    },
+    {
+      "slug": "rafael-salvador",
+      "name": "Rafael Salvador",
+      "shirtNumber": 29,
+      "position": "forward",
+      "nationalityCode": "BR",
+      "photoUrl": null
+    },
+    {
+      "slug": "bruno-cano",
+      "name": "Bruno Cano",
+      "shirtNumber": 35,
+      "position": "forward",
+      "nationalityCode": "DE",
+      "photoUrl": null
+    }
+  ],
+  "staff": [
+    {
+      "fullName": "Ernesto Valcárcel",
+      "role": "head_coach"
+    },
+    {
+      "fullName": "Lucía Domènech",
+      "role": "assistant_coach"
+    },
+    {
+      "fullName": "Paco Arteaga",
+      "role": "goalkeeper_coach"
+    },
+    {
+      "fullName": "Nuria Saldaña",
+      "role": "physio"
+    }
+  ],
+  "injured": [
+    {
+      "player": {
+        "slug": "eduardo-pena",
+        "name": "Eduardo Peña"
+      },
+      "description": "Esguince de tobillo",
+      "expectedReturnOn": "2027-01-15"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 3100;
+const MOCK_BFF_PORT = 3200;
 
 export default defineConfig({
   testDir: './e2e',
@@ -13,10 +14,20 @@ export default defineConfig({
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } } },
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
   ],
-  webServer: {
-    command: `pnpm build && pnpm start -p ${PORT}`,
-    url: `http://localhost:${PORT}/es`,
-    reuseExistingServer: !process.env.CI,
-    timeout: 180_000,
-  },
+  // El BFF falso arranca primero (Playwright levanta los webServer en orden), así ya responde durante el build.
+  webServer: [
+    {
+      command: `node e2e/mock-bff/server.mjs`,
+      url: `http://localhost:${MOCK_BFF_PORT}/v1/home/summary`,
+      reuseExistingServer: !process.env.CI,
+      timeout: 30_000,
+    },
+    {
+      command: `pnpm build && pnpm start -p ${PORT}`,
+      url: `http://localhost:${PORT}/es`,
+      env: { BFF_URL: `http://localhost:${MOCK_BFF_PORT}` },
+      reuseExistingServer: !process.env.CI,
+      timeout: 180_000,
+    },
+  ],
 });

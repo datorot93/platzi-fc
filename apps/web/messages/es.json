@@ -99,5 +99,112 @@
     "language": "Idioma",
     "social": "Redes sociales",
     "copyright": "© {year} Platzi FC. Todos los derechos reservados."
+  },
+  "data": {
+    "unavailableTitle": "Datos no disponibles",
+    "unavailableDescription": "Ahora mismo no podemos cargar esta información. Vuelve a intentarlo en unos minutos.",
+    "positions": {
+      "goalkeeper": "Porteros",
+      "defender": "Defensas",
+      "midfielder": "Centrocampistas",
+      "forward": "Delanteros"
+    },
+    "position": {
+      "goalkeeper": "Portero",
+      "defender": "Defensa",
+      "midfielder": "Centrocampista",
+      "forward": "Delantero"
+    },
+    "status": {
+      "scheduled": "Programado",
+      "live": "En juego",
+      "half_time": "Descanso",
+      "finished": "Final",
+      "postponed": "Aplazado",
+      "cancelled": "Cancelado"
+    },
+    "events": {
+      "goal": "Gol",
+      "own_goal": "Gol en propia puerta",
+      "penalty_goal": "Gol de penalti",
+      "penalty_missed": "Penalti fallado",
+      "yellow_card": "Tarjeta amarilla",
+      "red_card": "Tarjeta roja",
+      "substitution": "Cambio",
+      "var": "VAR"
+    },
+    "table": {
+      "caption": "Clasificación {competition} {season}",
+      "captionShort": "Clasificación",
+      "position": "Pos.",
+      "team": "Equipo",
+      "played": "PJ",
+      "won": "PG",
+      "drawn": "PE",
+      "lost": "PP",
+      "goalsFor": "GF",
+      "goalsAgainst": "GC",
+      "goalDiff": "DG",
+      "points": "Pts",
+      "form": "Forma",
+      "fullTable": "Ver la clasificación completa"
+    },
+    "match": {
+      "title": "Partidos",
+      "next": "Próximo partido",
+      "last": "Último resultado",
+      "starters": "Titulares",
+      "bench": "Suplentes",
+      "captain": "Capitán",
+      "referee": "Árbitro",
+      "attendance": "Asistencia",
+      "venue": "Estadio",
+      "events": "Minuto a minuto",
+      "lineups": "Alineaciones",
+      "stats": "Estadísticas",
+      "noEvents": "Sin incidencias registradas.",
+      "round": "Jornada {round}",
+      "empty": "No hay partidos que mostrar."
+    },
+    "stats": {
+      "formation": "Sistema",
+      "possession": "Posesión (%)",
+      "shots": "Tiros",
+      "shotsOnTarget": "Tiros a puerta",
+      "corners": "Córners",
+      "fouls": "Faltas",
+      "offsides": "Fueras de juego"
+    },
+    "player": {
+      "profile": "Datos personales",
+      "season": "Esta temporada",
+      "appearances": "Partidos",
+      "starts": "Titularidades",
+      "goals": "Goles",
+      "yellowCards": "Amarillas",
+      "redCards": "Rojas",
+      "birthDate": "Fecha de nacimiento",
+      "nationality": "Nacionalidad",
+      "height": "Altura",
+      "weight": "Peso",
+      "foot": "Pie",
+      "shirt": "Dorsal",
+      "feet": {
+        "left": "Zurdo",
+        "right": "Diestro",
+        "both": "Ambidiestro"
+      }
+    },
+    "squad": {
+      "staff": "Cuerpo técnico",
+      "injured": "Lesionados",
+      "expectedReturn": "Vuelta prevista: {date}",
+      "roles": {
+        "head_coach": "Entrenador",
+        "assistant_coach": "Segundo entrenador",
+        "goalkeeper_coach": "Entrenador de porteros",
+        "physio": "Fisioterapeuta"
+      }
+    }
   }
 }

@@ -1,0 +1,162 @@
+{
+  "nextMatch": {
+    "seasonSlug": "2026-27",
+    "slug": "sd-campoverde-vs-platzi-fc-2026-12-05",
+    "competition": {
+      "slug": "liga",
+      "name": "Liga Nacional"
+    },
+    "round": "14",
+    "kickoffAt": "2026-12-05T15:00:00.000Z",
+    "status": "scheduled",
+    "home": {
+      "slug": "sd-campoverde",
+      "name": "SD Campoverde",
+      "shortName": "SDC",
+      "crestUrl": "/crests/sd-campoverde.svg",
+      "isOwnClub": false
+    },
+    "away": {
+      "slug": "platzi-fc",
+      "name": "Platzi FC",
+      "shortName": "PFC",
+      "crestUrl": "/crests/platzi-fc.svg",
+      "isOwnClub": true
+    },
+    "homeScore": null,
+    "awayScore": null,
+    "venueName": "Estadio Municipal de Campoverde"
+  },
+  "lastMatch": {
+    "seasonSlug": "2026-27",
+    "slug": "platzi-fc-vs-cf-torremar-2026-11-28",
+    "competition": {
+      "slug": "liga",
+      "name": "Liga Nacional"
+    },
+    "round": "13",
+    "kickoffAt": "2026-11-28T15:00:00.000Z",
+    "status": "finished",
+    "home": {
+      "slug": "platzi-fc",
+      "name": "Platzi FC",
+      "shortName": "PFC",
+      "crestUrl": "/crests/platzi-fc.svg",
+      "isOwnClub": true
+    },
+    "away": {
+      "slug": "cf-torremar",
+      "name": "CF Torremar",
+      "shortName": "CFT",
+      "crestUrl": "/crests/cf-torremar.svg",
+      "isOwnClub": false
+    },
+    "homeScore": 2,
+    "awayScore": 0,
+    "venueName": "Estadio Platzi"
+  },
+  "standings": {
+    "competition": {
+      "slug": "liga",
+      "name": "Liga Nacional"
+    },
+    "seasonSlug": "2026-27",
+    "rows": [
+      {
+        "position": 1,
+        "team": {
+          "slug": "castillo-viejo-cf",
+          "name": "Castillo Viejo CF",
+          "shortName": "CVC",
+          "crestUrl": "/crests/castillo-viejo-cf.svg",
+          "isOwnClub": false
+        },
+        "played": 13,
+        "won": 10,
+        "drawn": 1,
+        "lost": 2,
+        "goalsFor": 27,
+        "goalsAgainst": 9,
+        "goalDiff": 18,
+        "points": 31,
+        "form": "WLWWW"
+      },
+      {
+        "position": 2,
+        "team": {
+          "slug": "atletico-sierra-alta",
+          "name": "Atlético Sierra Alta",
+          "shortName": "ASA",
+          "crestUrl": "/crests/atletico-sierra-alta.svg",
+          "isOwnClub": false
+        },
+        "played": 13,
+        "won": 9,
+        "drawn": 2,
+        "lost": 2,
+        "goalsFor": 35,
+        "goalsAgainst": 11,
+        "goalDiff": 24,
+        "points": 29,
+        "form": "WLWWW"
+      },
+      {
+        "position": 3,
+        "team": {
+          "slug": "platzi-fc",
+          "name": "Platzi FC",
+          "shortName": "PFC",
+          "crestUrl": "/crests/platzi-fc.svg",
+          "isOwnClub": true
+        },
+        "played": 13,
+        "won": 8,
+        "drawn": 3,
+        "lost": 2,
+        "goalsFor": 24,
+        "goalsAgainst": 10,
+        "goalDiff": 14,
+        "points": 27,
+        "form": "LDWDW"
+      },
+      {
+        "position": 4,
+        "team": {
+          "slug": "marisol-fc",
+          "name": "Marisol FC",
+          "shortName": "MSF",
+          "crestUrl": "/crests/marisol-fc.svg",
+          "isOwnClub": false
+        },
+        "played": 13,
+        "won": 8,
+        "drawn": 3,
+        "lost": 2,
+        "goalsFor": 19,
+        "goalsAgainst": 6,
+        "goalDiff": 13,
+        "points": 27,
+        "form": "LWWLW"
+      },
+      {
+        "position": 5,
+        "team": {
+          "slug": "olimpico-riofrio",
+          "name": "Olímpico Riofrío",
+          "shortName": "ORF",
+          "crestUrl": "/crests/olimpico-riofrio.svg",
+          "isOwnClub": false
+        },
+        "played": 13,
+        "won": 8,
+        "drawn": 1,
+        "lost": 4,
+        "goalsFor": 21,
+        "goalsAgainst": 16,
+        "goalDiff": 5,
+        "points": 25,
+        "form": "WWWLD"
+      }
+    ]
+  }
+}

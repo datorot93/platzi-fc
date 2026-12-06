@@ -99,5 +99,112 @@
     "language": "Language",
     "social": "Social media",
     "copyright": "© {year} Platzi FC. All rights reserved."
+  },
+  "data": {
+    "unavailableTitle": "Data unavailable",
+    "unavailableDescription": "We can't load this information right now. Please try again in a few minutes.",
+    "positions": {
+      "goalkeeper": "Goalkeepers",
+      "defender": "Defenders",
+      "midfielder": "Midfielders",
+      "forward": "Forwards"
+    },
+    "position": {
+      "goalkeeper": "Goalkeeper",
+      "defender": "Defender",
+      "midfielder": "Midfielder",
+      "forward": "Forward"
+    },
+    "status": {
+      "scheduled": "Scheduled",
+      "live": "Live",
+      "half_time": "Half time",
+      "finished": "Full time",
+      "postponed": "Postponed",
+      "cancelled": "Cancelled"
+    },
+    "events": {
+      "goal": "Goal",
+      "own_goal": "Own goal",
+      "penalty_goal": "Penalty goal",
+      "penalty_missed": "Missed penalty",
+      "yellow_card": "Yellow card",
+      "red_card": "Red card",
+      "substitution": "Substitution",
+      "var": "VAR"
+    },
+    "table": {
+      "caption": "{competition} {season} standings",
+      "captionShort": "Standings",
+      "position": "Pos.",
+      "team": "Team",
+      "played": "P",
+      "won": "W",
+      "drawn": "D",
+      "lost": "L",
+      "goalsFor": "GF",
+      "goalsAgainst": "GA",
+      "goalDiff": "GD",
+      "points": "Pts",
+      "form": "Form",
+      "fullTable": "See the full table"
+    },
+    "match": {
+      "title": "Matches",
+      "next": "Next match",
+      "last": "Latest result",
+      "starters": "Starting XI",
+      "bench": "Substitutes",
+      "captain": "Captain",
+      "referee": "Referee",
+      "attendance": "Attendance",
+      "venue": "Stadium",
+      "events": "Match events",
+      "lineups": "Line-ups",
+      "stats": "Stats",
+      "noEvents": "No events recorded.",
+      "round": "Matchday {round}",
+      "empty": "No matches to show."
+    },
+    "stats": {
+      "formation": "Formation",
+      "possession": "Possession (%)",
+      "shots": "Shots",
+      "shotsOnTarget": "Shots on target",
+      "corners": "Corners",
+      "fouls": "Fouls",
+      "offsides": "Offsides"
+    },
+    "player": {
+      "profile": "Personal details",
+      "season": "This season",
+      "appearances": "Appearances",
+      "starts": "Starts",
+      "goals": "Goals",
+      "yellowCards": "Yellow cards",
+      "redCards": "Red cards",
+      "birthDate": "Date of birth",
+      "nationality": "Nationality",
+      "height": "Height",
+      "weight": "Weight",
+      "foot": "Foot",
+      "shirt": "Shirt number",
+      "feet": {
+        "left": "Left",
+        "right": "Right",
+        "both": "Both"
+      }
+    },
+    "squad": {
+      "staff": "Coaching staff",
+      "injured": "Injured",
+      "expectedReturn": "Expected back: {date}",
+      "roles": {
+        "head_coach": "Head coach",
+        "assistant_coach": "Assistant coach",
+        "goalkeeper_coach": "Goalkeeper coach",
+        "physio": "Physio"
+      }
+    }
   }
 }

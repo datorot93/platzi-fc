@@ -1,0 +1,21 @@
+{
+  "slug": "peña-andú",
+  "name": "Peña Andú",
+  "shirtNumber": 30,
+  "position": "forward",
+  "nationalityCode": "PT",
+  "photoUrl": null,
+  "firstName": "Peña",
+  "lastName": "Andú",
+  "birthDate": "1993-06-04",
+  "heightCm": 173,
+  "weightKg": 68,
+  "preferredFoot": "left",
+  "season": {
+    "appearances": 8,
+    "starts": 6,
+    "goals": 3,
+    "yellowCards": 0,
+    "redCards": 0
+  }
+}
