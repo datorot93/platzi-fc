@@ -40,16 +40,18 @@ test.describe('routing e i18n', () => {
   });
 
   test('un slug con tildes o ñ se muestra decodificado', async ({ page }) => {
+    // Jugador del BFF falso (e2e/mock-bff/data/player-peña-andú.json).
     await page.goto('/es/equipos/primer-equipo/plantilla/pe%C3%B1a-and%C3%BA');
     await expect(page.getByRole('heading', { level: 1, name: 'Peña Andú' })).toBeVisible();
   });
 
   test('una ruta dinámica del sitemap muestra la página vacía con migas de pan', async ({ page }) => {
-    const res = await page.goto('/es/equipos/primer-equipo/plantilla/luka-perez');
+    // La ficha de jugador ya tiene datos; el cuerpo técnico sigue como página vacía.
+    const res = await page.goto('/es/equipos/primer-equipo/cuerpo-tecnico/luka-perez');
     expect(res?.status()).toBe(200);
     await expect(page.getByRole('heading', { level: 1, name: 'Luka Perez' })).toBeVisible();
     const crumbs = page.getByRole('navigation', { name: 'Migas de pan' }).getByRole('listitem');
-    await expect(crumbs).toHaveText(['Inicio›', 'Equipos›', 'Primer equipo›', 'Plantilla›', 'Luka Perez']);
+    await expect(crumbs).toHaveText(['Inicio›', 'Equipos›', 'Primer equipo›', 'Cuerpo técnico›', 'Luka Perez']);
     await expect(page).toHaveTitle('Luka Perez | Platzi FC');
   });
 
