@@ -14,4 +14,10 @@ describe('MatchCard', () => {
     expect(screen.getByText('sáb 12 dic · 18:30')).toBeInTheDocument();
     expect(screen.queryByText(/–/)).not.toBeInTheDocument();
   });
+
+  it('muestra la jornada con la etiqueta traducida que recibe', () => {
+    render(<MatchCard match={finishedMatch} href="/x" dateLabel="Oct 4" statusLabel="Full time" roundLabel="Matchday 5" />);
+    expect(screen.getByText(/Matchday 5/)).toBeInTheDocument();
+    expect(screen.queryByText(/\bJ\d/)).not.toBeInTheDocument();
+  });
 });

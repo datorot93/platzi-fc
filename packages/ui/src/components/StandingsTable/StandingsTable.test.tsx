@@ -21,4 +21,19 @@ describe('StandingsTable', () => {
     expect(screen.queryByRole('columnheader', { name: 'PG' })).not.toBeInTheDocument();
     expect(screen.getByRole('columnheader', { name: 'Pts' })).toBeInTheDocument();
   });
+
+  it('muestra la forma con letras traducidas y un texto completo para lectores de pantalla', () => {
+    const formLabels = {
+      W: { short: 'G', long: 'Ganado' },
+      D: { short: 'E', long: 'Empatado' },
+      L: { short: 'P', long: 'Perdido' },
+      order: 'del más antiguo al más reciente',
+    };
+    render(<StandingsTable rows={standingRows.slice(0, 1)} caption="Clasificación" headers={headers} formLabels={formLabels} />);
+    // standingRows[0].form = 'WWDLW'
+    const cell = screen.getByText('GGEPG');
+    expect(cell).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getByText('Ganado, Ganado, Empatado, Perdido, Ganado (del más antiguo al más reciente)')).toHaveClass('sr-only');
+    expect(screen.queryByText('WWDLW')).not.toBeInTheDocument();
+  });
 });

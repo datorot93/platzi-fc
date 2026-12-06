@@ -71,6 +71,16 @@ test.describe('partidos', () => {
     await expect(page.getByRole('table').getByRole('row')).toHaveCount(standings.rows.length + 1);
   });
 
+  test('la jornada y la forma salen en el idioma de la página', async ({ page }) => {
+    await page.goto('/en/partidos/resultados');
+    await expect(page.getByRole('article').first()).toContainText(`Matchday ${played.round}`);
+    await page.goto(`/es/partidos/clasificacion/${standings.competition.slug}`);
+    const first = standings.rows[0]!;
+    const short = first.form!.replace(/W/g, 'G').replace(/D/g, 'E').replace(/L/g, 'P');
+    await expect(page.getByRole('row').nth(1)).toContainText(short);
+    await expect(page.getByRole('row').nth(1)).toContainText('del más antiguo al más reciente');
+  });
+
   test('el Match Center muestra marcador, eventos y alineaciones', async ({ page }) => {
     await page.goto(`/es/partidos/${played.seasonSlug}/${played.slug}`);
     await expect(page.getByRole('heading', { level: 1, name: `${played.home.name} – ${played.away.name}` })).toBeVisible();

@@ -205,6 +205,21 @@
         "goalkeeper_coach": "Goalkeeper coach",
         "physio": "Physio"
       }
+    },
+    "form": {
+      "W": {
+        "short": "W",
+        "long": "Won"
+      },
+      "D": {
+        "short": "D",
+        "long": "Drawn"
+      },
+      "L": {
+        "short": "L",
+        "long": "Lost"
+      },
+      "order": "oldest to most recent"
     }
   }
 }

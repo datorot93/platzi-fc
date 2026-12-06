@@ -6,7 +6,7 @@ import type { Locale, StandingsResponse } from '@platzifc/types';
 import { PageShell, Unavailable } from '@/components/PageShell';
 import { bffGet } from '@/lib/bff';
 import { getCrumbs } from '@/lib/crumbs';
-import { standingsHeaders } from '@/lib/match-view';
+import { formLabels, standingsHeaders } from '@/lib/match-view';
 
 export const revalidate = 60;
 
@@ -39,6 +39,7 @@ export default async function StandingsPage({ params }: Props) {
           rows={standings.data.rows}
           caption={t('caption', { competition: standings.data.competition.name, season: standings.data.seasonSlug.replace('-', '/') })}
           headers={await standingsHeaders(locale)}
+          formLabels={await formLabels(locale)}
         />
       )}
     </PageShell>

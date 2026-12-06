@@ -8,18 +8,20 @@ export interface MatchCardProps {
   /** Fecha ya formateada en el idioma de la página. */
   dateLabel: string;
   statusLabel: string;
+  /** Jornada ya traducida ("Jornada 5", "Matchday 5"). */
+  roundLabel?: string;
   linkComponent?: ElementType;
 }
 
 const hasScore = (m: MatchSummary) => m.homeScore !== null && m.awayScore !== null;
 
 /** Tarjeta de partido: equipos, marcador u hora, y enlace al Match Center. */
-export function MatchCard({ match, href, dateLabel, statusLabel, linkComponent: LinkComponent = 'a' }: MatchCardProps) {
+export function MatchCard({ match, href, dateLabel, statusLabel, roundLabel, linkComponent: LinkComponent = 'a' }: MatchCardProps) {
   return (
     <article className="rounded-lg border border-border bg-surface p-4">
       <p className="text-xs text-muted">
         {match.competition.name}
-        {match.round ? ` · J${match.round}` : ''} · {statusLabel}
+        {roundLabel ? ` · ${roundLabel}` : ''} · {statusLabel}
       </p>
       <LinkComponent
         href={href}

@@ -205,6 +205,21 @@
         "goalkeeper_coach": "Entrenador de porteros",
         "physio": "Fisioterapeuta"
       }
+    },
+    "form": {
+      "W": {
+        "short": "G",
+        "long": "Ganado"
+      },
+      "D": {
+        "short": "E",
+        "long": "Empatado"
+      },
+      "L": {
+        "short": "P",
+        "long": "Perdido"
+      },
+      "order": "del más antiguo al más reciente"
     }
   }
 }
