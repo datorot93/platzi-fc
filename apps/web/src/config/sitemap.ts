@@ -27,7 +27,7 @@ const param = (segment: string, labelKey: string, children?: RouteNode[], patter
 });
 
 /** Temporada en URL: '2027-28'. Evita que cualquier segmento bajo /partidos sea una página. */
-const SEASON_SLUG = /^\d{4}-\d{2}$/;
+export const SEASON_SLUG = /^\d{4}-\d{2}$/;
 
 /** Estructura compartida por primer equipo y femenino. */
 const teamChildren = (): RouteNode[] => [

@@ -1,0 +1,86 @@
+[
+  {
+    "seasonSlug": "2026-27",
+    "slug": "sd-campoverde-vs-platzi-fc-2026-12-05",
+    "competition": {
+      "slug": "liga",
+      "name": "Liga Nacional"
+    },
+    "round": "14",
+    "kickoffAt": "2026-12-05T15:00:00.000Z",
+    "status": "scheduled",
+    "home": {
+      "slug": "sd-campoverde",
+      "name": "SD Campoverde",
+      "shortName": "SDC",
+      "crestUrl": "/crests/sd-campoverde.svg",
+      "isOwnClub": false
+    },
+    "away": {
+      "slug": "platzi-fc",
+      "name": "Platzi FC",
+      "shortName": "PFC",
+      "crestUrl": "/crests/platzi-fc.svg",
+      "isOwnClub": true
+    },
+    "homeScore": null,
+    "awayScore": null,
+    "venueName": "Estadio Municipal de Campoverde"
+  },
+  {
+    "seasonSlug": "2026-27",
+    "slug": "platzi-fc-vs-racing-costaclara-2026-12-12",
+    "competition": {
+      "slug": "liga",
+      "name": "Liga Nacional"
+    },
+    "round": "15",
+    "kickoffAt": "2026-12-12T15:00:00.000Z",
+    "status": "scheduled",
+    "home": {
+      "slug": "platzi-fc",
+      "name": "Platzi FC",
+      "shortName": "PFC",
+      "crestUrl": "/crests/platzi-fc.svg",
+      "isOwnClub": true
+    },
+    "away": {
+      "slug": "racing-costaclara",
+      "name": "Racing Costaclara",
+      "shortName": "RCC",
+      "crestUrl": "/crests/racing-costaclara.svg",
+      "isOwnClub": false
+    },
+    "homeScore": null,
+    "awayScore": null,
+    "venueName": "Estadio Platzi"
+  },
+  {
+    "seasonSlug": "2026-27",
+    "slug": "deportivo-valdeluna-vs-platzi-fc-2026-12-19",
+    "competition": {
+      "slug": "liga",
+      "name": "Liga Nacional"
+    },
+    "round": "16",
+    "kickoffAt": "2026-12-19T15:00:00.000Z",
+    "status": "scheduled",
+    "home": {
+      "slug": "deportivo-valdeluna",
+      "name": "Deportivo Valdeluna",
+      "shortName": "DVL",
+      "crestUrl": "/crests/deportivo-valdeluna.svg",
+      "isOwnClub": false
+    },
+    "away": {
+      "slug": "platzi-fc",
+      "name": "Platzi FC",
+      "shortName": "PFC",
+      "crestUrl": "/crests/platzi-fc.svg",
+      "isOwnClub": true
+    },
+    "homeScore": null,
+    "awayScore": null,
+    "venueName": "Estadio Lunar"
+  }
+]

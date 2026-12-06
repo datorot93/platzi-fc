@@ -15,3 +15,6 @@ export interface NavSection {
   href: string;
   links: NavLink[];
 }
+
+/** Solo tipos: no genera ninguna importación en tiempo de ejecución. */
+export type * from './sports.js';

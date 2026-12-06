@@ -3,17 +3,12 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Breadcrumbs } from '@platzifc/ui/Breadcrumbs';
 import { PagePlaceholder } from '@platzifc/ui/PagePlaceholder';
-import type { NavLink } from '@platzifc/types';
 import { Link } from '@/i18n/navigation';
-import { decodeSegments, resolveRoute, type ResolvedCrumb } from '@/lib/routes';
+import { translateCrumbs } from '@/lib/crumbs';
+import { decodeSegments, resolveRoute } from '@/lib/routes';
 
 interface Props {
   params: Promise<{ locale: string; path: string[] }>;
-}
-
-async function translateCrumbs(locale: string, crumbs: ResolvedCrumb[]): Promise<NavLink[]> {
-  const t = await getTranslations({ locale, namespace: 'nav' });
-  return crumbs.map((c) => ({ href: c.href, label: c.label ?? t(c.labelKey ?? 'home') }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
