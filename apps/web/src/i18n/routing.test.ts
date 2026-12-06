@@ -6,4 +6,8 @@ describe('routing', () => {
     expect(routing.defaultLocale).toBe('es');
     expect(routing.localePrefix).toBe('always');
   });
+
+  it('does not detect the locale from the browser: / always goes to /es (spec)', () => {
+    expect(routing.localeDetection).toBe(false);
+  });
 });
